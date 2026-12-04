@@ -195,7 +195,21 @@
 .camping-page .pioneer-chip b { color: var(--ink); font-weight: 600; }
 .camping-page .pioneer-chip:hover, .camping-page .pioneer-chip:focus-visible { background: #fdebc6; }
 @media (max-width: 1080px) { .camping-page .pioneer-chip { justify-content: center; } }
-.camping-page .price-card .price { margin-bottom: 10px; padding-bottom: 0; border-bottom: 0; }
-.camping-page .price-regular { margin: 0 0 28px; padding-bottom: 26px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-.camping-page .price-regular s { color: var(--ink); }
 .camping-page .price-badge { background: #fff4df; color: #6b4a00; }
+/* Ancrage : le tarif normal se lit en premier, en grand, puis le prix remisé et l'écart. */
+.camping-page .price-offer-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 30px; }
+.camping-page .price-offer-head .price-badge { margin-bottom: 0; }
+.camping-page .price-seats { color: #6b4a00; font-size: .8125rem; font-weight: 500; }
+.camping-page .price-anchor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; margin: 0 0 12px; }
+.camping-page .price-anchor .price-discount { align-self: center; margin-left: 4px; }
+.camping-page .price-anchor s { --strike: 3.5px; color: #3f4a4f; font-size: 2.4rem; font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+/* Barré oblique, large et semi-transparent : le prix reste lisible sous le trait. La diagonale suit la taille du texte. */
+.camping-page .price-anchor s, .camping-page .pioneer-chip s { position: relative; text-decoration: none; }
+.camping-page .price-anchor s::after, .camping-page .pioneer-chip s::after { content: ""; position: absolute; inset: -.04em -.1em; pointer-events: none; background: linear-gradient(to top right, transparent calc(50% - var(--strike, 1.5px)), rgba(198, 47, 34, .55) calc(50% - var(--strike, 1.5px)), rgba(198, 47, 34, .55) calc(50% + var(--strike, 1.5px)), transparent calc(50% + var(--strike, 1.5px))); }
+.camping-page .pioneer-chip s { --strike: 2px; color: var(--ink); font-weight: 500; }
+.camping-page .price-anchor span:not(.sr-only) { color: var(--muted); font-size: .9rem; }
+.camping-page .price-card .price { flex-wrap: wrap; gap: 4px 12px; margin-bottom: 14px; padding-bottom: 0; border-bottom: 0; }
+.camping-page .price-discount { padding: 7px 13px; border-radius: 999px; background: #c62f22; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1; letter-spacing: -.01em; }
+.camping-page .price-regular { margin: 0 0 28px; padding-bottom: 26px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.camping-page .price-regular b { color: #c62f22; font-weight: 600; }
+@media (max-width: 620px) { .camping-page .price-anchor s { font-size: 2rem; } }

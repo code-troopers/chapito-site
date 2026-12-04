@@ -1,4 +1,6 @@
 {{ define "main" }}
+{{- /* Webflow redirigeait /page/ vers /page ; GitHub Pages ne sait pas le faire : on retire la barre finale ici. */}}
+<script>(function () { var p = location.pathname; if (p.length > 1 && p.slice(-1) === '/') location.replace(p.replace(/\/+$/, '') + location.search + location.hash); })();</script>
 <div class="utility-page-wrap">
   <div class="utility-page-content">
     <img alt="" src="/assets/cms/page-not-found.211a85e40c.svg"/>

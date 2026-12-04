@@ -12,9 +12,9 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="sr-only">{{ i18n "camping_open_menu" }}</span><span></span><span></span></button>
     <nav id="main-nav" class="main-nav" aria-label="{{ i18n "camping_main_nav" }}">
       <a href="#situations">{{ i18n "camping_nav_needs" }}</a><a href="#fonctionnalites">{{ i18n "camping_nav_features" }}</a><a href="#backoffice">{{ i18n "camping_nav_backoffice" }}</a><a href="#offre">{{ i18n "camping_nav_pricing" }}</a>
+      <span class="lang-switch">{{ partial "lang-links.html" . }}</span>
       <a class="header-phone" href="tel:+33666701379"><span class="sr-only">{{ i18n "call" }}</span>06 66 70 13 79</a>
       <a class="button button-dark button-small" href="{{ site.Params.calDemo }}" target="_blank" rel="noreferrer noopener">{{ i18n "cta_demo" | safeHTML }}</a>
-      <span class="lang-switch" role="group" aria-label="{{ i18n "lang_switch" }}">{{ partial "lang-links.html" . }}</span>
     </nav>
   </div>
 </header>

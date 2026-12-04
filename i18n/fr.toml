@@ -1,6 +1,5 @@
 # Textes communs (menu, pied de page, pop-up newsletter…) en français. La traduction est dans en.toml.
 skip_to_content = "Aller au contenu"
-lang_switch = "Langue du site"
 nav_home = "Accueil"
 nav_solutions = "Solutions"
 nav_realisations = "Réalisations"

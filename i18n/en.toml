@@ -1,6 +1,5 @@
 # Common texts (menu, footer, newsletter pop-up…) in English. French source: fr.toml.
 skip_to_content = "Skip to content"
-lang_switch = "Site language"
 nav_home = "Home"
 nav_solutions = "Solutions"
 nav_realisations = "Case studies"

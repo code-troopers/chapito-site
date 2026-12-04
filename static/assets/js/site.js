@@ -47,3 +47,33 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 })();
+
+// Accueil, « … pour votre Festival / Foire / BDE / Salon » : l'animation Webflow donne au cadre
+// des largeurs fixes en pixels, calées sur les mots français. On mesure chaque mot (n'importe
+// quelle langue, n'importe quelle taille d'écran) et on impose la largeur du mot qui s'affiche.
+(function () {
+  var box = document.querySelector('.animated-header');
+  var list = box && box.querySelector('.animated-text-wrapper');
+  if (!list) return;
+  var words = Array.prototype.slice.call(list.children);
+  var widths = [];
+  var step = 53; // déplacement vertical de l'animation Webflow entre deux mots
+  var current = -1;
+  var measure = function () {
+    widths = words.map(function (w) { return Math.ceil(w.getBoundingClientRect().width); });
+    current = -1;
+    update();
+  };
+  var update = function () {
+    var ty = new DOMMatrixReadOnly(getComputedStyle(list).transform).m42;
+    var index = Math.min(words.length - 1, Math.max(0, Math.ceil(-ty / step - 0.05)));
+    if (index === current) return;
+    current = index;
+    box.style.setProperty('--word-width', widths[index] + 'px');
+    box.classList.add('is-measured');
+  };
+  new MutationObserver(update).observe(list, { attributes: true, attributeFilter: ['style'] });
+  window.addEventListener('resize', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();

@@ -43,9 +43,12 @@ html:has(.camping-chrome) { scroll-padding-top: 100px; }
 .pop-up-box { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
 
 /* Sélecteur de langue FR / EN du menu */
-.lang-switch { display: inline-flex; flex: none; align-items: center; gap: 2px; margin-right: 12px; padding: 3px; border-radius: 999px; background: #eaf7ff; }
-.lang-link { padding: 6px 10px; border-radius: 999px; color: #0b0b0d; font-size: .8125rem; font-weight: 600; line-height: 1; text-decoration: none; }
-.lang-link abbr { text-decoration: none; }
-.lang-link:hover { background: rgba(40, 165, 255, .15); }
-.lang-link.is-active { background: #fff; color: #056d9f; box-shadow: 0 1px 3px rgba(5, 37, 56, .15); }
+.lang-switch { display: inline-flex; flex: none; align-items: center; margin-right: 12px; }
+.lang-link { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; padding: 8px 10px; border: 1px solid rgba(5, 109, 159, .3); border-radius: 999px; color: #056d9f; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; line-height: 1; text-decoration: none; transition: background-color .2s, border-color .2s; }
+.lang-link:hover { border-color: #056d9f; background: #eaf7ff; }
+.lang-link:focus-visible { outline: 2px solid #28a5ff; outline-offset: 2px; }
 @media (max-width: 991px) { .lang-switch { align-self: flex-start; margin: 0 0 16px; } }
+
+/* Accueil : largeur du cadre du mot animé, mesurée par site.js (voir « pour votre Festival »). */
+.animated-header .animated-text-wrapper > .heading-style-h1 { white-space: nowrap; }
+.animated-header.is-measured { width: var(--word-width) !important; transition: width .5s ease-in-out; }

@@ -1,9 +1,10 @@
-{{- /* Liens FR / EN : vers la traduction de la page si elle existe, sinon vers l'accueil de l'autre langue. */ -}}
+{{- /* Lien vers l'autre langue : la traduction de la page si elle existe, sinon l'accueil de cette langue. */ -}}
 {{- $page := . -}}
 {{- range hugo.Sites -}}
   {{- $lang := .Language.Lang -}}
-  {{- $target := .Home -}}
-  {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end -}}
-  {{- $current := eq $lang $page.Language.Lang -}}
-  <a class="lang-link{{ if $current }} is-active{{ end }}" href="{{ partial "path.html" $target }}" hreflang="{{ $lang }}" lang="{{ $lang }}"{{ if $current }} aria-current="true"{{ end }}><abbr title="{{ .Language.Label }}">{{ upper $lang }}</abbr></a>
+  {{- if ne $lang $page.Language.Lang -}}
+    {{- $target := .Home -}}
+    {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end -}}
+    <a class="lang-link" href="{{ partial "path.html" $target }}" hreflang="{{ $lang }}" lang="{{ $lang }}" aria-label="{{ .Language.Label }}" title="{{ .Language.Label }}">{{ upper $lang }}</a>
+  {{- end -}}
 {{- end -}}

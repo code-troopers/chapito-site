@@ -377,8 +377,6 @@
 @media (prefers-reduced-motion: reduce) { .camping-page .beach-plane { display: none; } }
 
 /* Sélecteur de langue FR / EN de l'en-tête camping */
-.camping-chrome .lang-switch { display: inline-flex; flex: none; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--blue-pale); }
-.camping-chrome .lang-link { padding: 6px 9px; border-radius: 999px; color: var(--ink); font-size: .75rem; font-weight: 600; line-height: 1; }
-.camping-chrome .lang-link abbr { text-decoration: none; }
-.camping-chrome .lang-link:hover { background: rgba(40, 165, 255, .15); }
-.camping-chrome .lang-link.is-active { background: #fff; color: var(--blue-deep); box-shadow: 0 1px 3px rgba(5, 37, 56, .15); }
+.camping-chrome .lang-switch { display: inline-flex; flex: none; align-items: center; }
+.camping-chrome .lang-link { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; padding: 7px 9px; border: 1px solid rgba(5, 109, 159, .3); border-radius: 999px; color: var(--blue-deep); font-size: .75rem; font-weight: 700; letter-spacing: .04em; line-height: 1; transition: background-color .2s, border-color .2s; }
+.camping-chrome .lang-link:hover { border-color: var(--blue-deep); background: var(--blue-pale); }

@@ -1,0 +1,5 @@
+{{- /* Lien vers une page du site dans la langue courante, ou vers la version française si elle n'est pas traduite.
+       Usage : {{ partial "href.html" "/pricing" }} */ -}}
+{{- $p := site.GetPage . -}}
+{{- if not $p }}{{ $p = hugo.Sites.Default.GetPage . }}{{ end -}}
+{{- return cond (ne $p nil) (partial "path.html" $p) . -}}

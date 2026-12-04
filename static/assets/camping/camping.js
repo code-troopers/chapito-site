@@ -9,6 +9,7 @@ const adminTabs = [...document.querySelectorAll('.admin-tab')];
 const adminScreen = document.querySelector('[data-admin-screen]');
 const adminCaption = document.querySelector('[data-admin-caption]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const menuLabels = document.documentElement.lang === 'en' ? { open: 'Open the menu', close: 'Close the menu' } : { open: 'Ouvrir le menu', close: 'Fermer le menu' };
 
 document.documentElement.classList.add('motion-ready');
 
@@ -16,7 +17,7 @@ const closeMenu = () => {
   mainNavigation?.classList.remove('open');
   menuToggle?.setAttribute('aria-expanded', 'false');
   const label = menuToggle?.querySelector('.sr-only');
-  if (label) label.textContent = 'Ouvrir le menu';
+  if (label) label.textContent = menuLabels.open;
 };
 
 const updateHeader = () => header?.classList.toggle('scrolled', window.scrollY > 10);
@@ -27,7 +28,7 @@ window.addEventListener('scroll', updateHeader, { passive: true });
 menuToggle?.addEventListener('click', () => {
   const isOpen = mainNavigation.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.querySelector('.sr-only').textContent = isOpen ? 'Fermer le menu' : 'Ouvrir le menu';
+  menuToggle.querySelector('.sr-only').textContent = isOpen ? menuLabels.close : menuLabels.open;
 });
 
 mainNavigation?.addEventListener('click', (event) => {

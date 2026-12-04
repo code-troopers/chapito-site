@@ -1,10 +1,12 @@
 {{ define "main" }}
+{{- /* Webflow redirigeait /page/ vers /page ; GitHub Pages ne sait pas le faire : on retire la barre finale ici. */}}
+<script>(function () { var p = location.pathname; if (p.length > 1 && p.slice(-1) === '/') location.replace(p.replace(/\/+$/, '') + location.search + location.hash); })();</script>
 <div class="utility-page-wrap">
   <div class="utility-page-content">
     <img alt="" src="/assets/cms/page-not-found.211a85e40c.svg"/>
-    <h1>Page introuvable</h1>
-    <div>Cette page n’existe pas ou a été déplacée.</div>
-    <a class="button w-button" href="/" style="margin-top:24px">Retour à l’accueil</a>
+    <h1>{{ i18n "notfound_heading" }}</h1>
+    <div>{{ i18n "notfound_text" }}</div>
+    <a class="button w-button" href="{{ partial "path.html" site.Home }}" style="margin-top:24px">{{ i18n "notfound_back" }}</a>
   </div>
 </div>
 {{ end }}

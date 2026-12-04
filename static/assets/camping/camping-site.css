@@ -375,3 +375,8 @@
 
 /* Réduction des animations : décor immobile, pas d'avion. */
 @media (prefers-reduced-motion: reduce) { .camping-page .beach-plane { display: none; } }
+
+/* Sélecteur de langue FR / EN de l'en-tête camping */
+.camping-chrome .lang-switch { display: inline-flex; flex: none; align-items: center; }
+.camping-chrome .lang-link { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; padding: 7px 9px; border: 1px solid rgba(5, 109, 159, .3); border-radius: 999px; color: var(--blue-deep); font-size: .75rem; font-weight: 700; letter-spacing: .04em; line-height: 1; transition: background-color .2s, border-color .2s; }
+.camping-chrome .lang-link:hover { border-color: var(--blue-deep); background: var(--blue-pale); }

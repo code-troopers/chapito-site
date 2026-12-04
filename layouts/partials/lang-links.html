@@ -1,0 +1,10 @@
+{{- /* Lien vers l'autre langue : la traduction de la page si elle existe, sinon l'accueil de cette langue. */ -}}
+{{- $page := . -}}
+{{- range hugo.Sites -}}
+  {{- $lang := .Language.Lang -}}
+  {{- if ne $lang $page.Language.Lang -}}
+    {{- $target := .Home -}}
+    {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end -}}
+    <a class="lang-link" href="{{ partial "path.html" $target }}" hreflang="{{ $lang }}" lang="{{ $lang }}" aria-label="{{ .Language.Label }}" title="{{ .Language.Label }}">{{ upper $lang }}</a>
+  {{- end -}}
+{{- end -}}

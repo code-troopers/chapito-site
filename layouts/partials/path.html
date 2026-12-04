@@ -1,3 +1,4 @@
-{{- /* Adresse propre de la page : /solutions.html → /solutions, /index.html → / */ -}}
+{{- /* Adresse propre de la page : /solutions.html → /solutions, /index.html → /, /en/index.html → /en/ */ -}}
 {{- $path := strings.TrimSuffix ".html" .RelPermalink -}}
-{{- return cond (eq $path "/index") "/" $path -}}
+{{- if strings.HasSuffix $path "/index" }}{{ $path = strings.TrimSuffix "index" $path }}{{ end -}}
+{{- return $path -}}

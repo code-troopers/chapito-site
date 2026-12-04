@@ -1,0 +1,5 @@
+{{- /* Adresse de la page sans le préfixe de langue (/en/pricing → /pricing) : sert à marquer le lien actif du menu. */ -}}
+{{- $path := partial "path.html" . -}}
+{{- $root := strings.TrimSuffix "/" (partial "path.html" site.Home) -}}
+{{- $key := strings.TrimPrefix $root $path -}}
+{{- return cond (eq $key "") "/" $key -}}

@@ -2,13 +2,14 @@
 {{- $utility := eq .Kind "404" -}}
 {{- $noindex := or $utility .Params.noindex -}}
 {{- $camping := eq .Params.header "camping" -}}
-{{- $title := cond $utility "Page introuvable | Chapitô" .Title -}}
-{{- $description := cond $utility "Page non trouvée. Il semble que vous ayez atteint une page qui n’existe pas. Retournez à l’accueil de Chapitô pour découvrir nos solutions d’applications mobiles dédiées aux événements." .Params.description -}}
+{{- $title := cond $utility (i18n "notfound_title") .Title -}}
+{{- $description := cond $utility (i18n "notfound_description") .Params.description -}}
 {{- $ogTitle := .Params.ogTitle | default $title -}}
 {{- $ogImage := printf "%s%s" (strings.TrimSuffix "/" site.BaseURL) (.Params.ogImage | default site.Params.ogImage) -}}
-{{- $url := printf "%s%s" (strings.TrimSuffix "/" site.BaseURL) $path -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $url := printf "%s%s" $base $path -}}
 <!DOCTYPE html>
-<html data-wf-page="{{ cond $utility "67090f398eace60140d2149d" .Params.wfPage }}" data-wf-site="{{ site.Params.wfSite }}" lang="fr">
+<html data-wf-page="{{ cond $utility "67090f398eace60140d2149d" .Params.wfPage }}" data-wf-site="{{ site.Params.wfSite }}" lang="{{ site.Language.Lang }}">
 <head>
 <meta charset="utf-8"/>
 <title>{{ $title }}</title>
@@ -22,10 +23,18 @@
 <meta content="{{ $ogImage }}" name="twitter:image"/>
 <meta content="website" property="og:type"/>
 <meta content="Chapitô" property="og:site_name"/>
-<meta content="fr_FR" property="og:locale"/>
+<meta content="{{ replace site.Language.Locale "-" "_" }}" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 {{ if $noindex }}<meta content="noindex" name="robots"/>{{ else }}<link href="{{ $url }}" rel="canonical"/>{{ end }}
+{{- if and (not $noindex) .IsTranslated }}
+{{- range .AllTranslations }}
+<link href="{{ $base }}{{ partial "path.html" . }}" hreflang="{{ .Language.Lang }}" rel="alternate"/>
+{{- if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+<link href="{{ $base }}{{ partial "path.html" . }}" hreflang="x-default" rel="alternate"/>
+{{- end }}
+{{- end }}
+{{- end }}
 <link href="/assets/css/chapito-preprod.webflow.shared.7e68bd506.min.css" rel="stylesheet" type="text/css"/>
 <link href="/assets/css/fonts.css" rel="stylesheet" type="text/css"/>
 <link href="/assets/css/site.css" rel="stylesheet" type="text/css"/>
@@ -41,7 +50,7 @@
 {{ partial "analytics.html" . }}
 </head>
 <body data-wf-ix-vacation="1">
-<a class="skip-link" href="#contenu">Aller au contenu</a>
+<a class="skip-link" href="#contenu">{{ i18n "skip_to_content" }}</a>
 {{ if .Params.newsletterPopup }}{{ partial "newsletter-popup.html" . }}{{ end }}
 {{- if not $utility }}
 <div class="page-wrapper{{ with .Params.wrapperClass }} {{ . }}{{ end }}">

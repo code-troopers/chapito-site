@@ -5,7 +5,7 @@ Instructions pour tout agent IA (Codex, ChatGPT, Claude, Copilot, Cursor…) qui
 ## 1. Contexte
 
 - Site vitrine de **Chapitô**, application mobile pour les festivals, événements et campings : https://chapi.to
-- Site statique **Hugo 0.164**, sans autre outil : pas de Node, pas de dépendance. Site entièrement en français.
+- Site statique **Hugo 0.164**, sans autre outil : pas de Node, pas de dépendance. Site en français, avec une version anglaise sous `/en/` pour certaines pages (voir section 7).
 - Les pages viennent d'un export Webflow, indenté depuis : beaucoup de classes et d'attributs dont dépendent le menu mobile et les animations.
 - La personne qui te parle n'est **pas forcément développeuse** (par exemple l'équipe commerciale). Elle ne verra pas si tu casses une page, un gabarit ou une animation. **C'est à toi d'être prudent à sa place.**
 - Relecteurs techniques : l'équipe GitHub `@code-troopers/developpeurs` (les développeurs).
@@ -119,6 +119,8 @@ Une PR = un sujet. Ne mélange pas une correction de faute et une nouvelle secti
 | Partenaires (`/partners`) et pages partenaires | `content/partners.html`, `content/partenaire-*.html`, `content/yurplan.html`, `content/wilout.html` | 1 pour le texte et les images |
 | Tarifs (`/pricing`) | `content/pricing.html` | 1 pour le texte (prix fournis par l'utilisateur) |
 | Campings (`/camping`) | `content/camping.html` | 1 pour le texte et les images |
+| Version anglaise d'une page (`/en/…`) | même nom suffixé `.en` : `content/_index.en.html`, `pricing.en.html`, `camping.en.html` | 1 pour le texte |
+| Textes communs (menu, pied de page, pop-up newsletter), en français et en anglais | `i18n/fr.toml`, `i18n/en.toml` | 1 pour le texte, en modifiant les deux langues |
 | Politique de confidentialité (`/privacy`) | `content/privacy.html` | 1 |
 | Menu, bandeau du haut (toutes les pages sauf `/camping`) | `layouts/partials/navbar.html` | 2 |
 | En-tête et pied de page de `/camping` | `layouts/partials/camping-header.html`, `camping-footer.html` | 2 |
@@ -160,6 +162,7 @@ Pour trouver le fichier qui contient un texte : `grep -rln "texte exact" content
 - Éviter les tics d'écriture d'IA : pas de tiret cadratin (—), pas de formules creuses.
 - Aucun prix, chiffre, client ou témoignage inventé : reprendre uniquement ce qui figure déjà sur le site ou ce que l'utilisateur fournit.
 - « Camping Les Pins Dorés » est un camping fictif de démonstration, pas un client.
+- **Version anglaise.** Une page qui a un fichier `.en.html` existe aussi en anglais (`/en/…`). Quand tu modifies le texte d'une de ces pages en français, fais la même modification dans le fichier anglais, dans la même demande, ou, si tu ne peux pas, dis-le clairement à l'utilisateur : « la version anglaise de cette page n'est plus à jour ». En anglais : anglais britannique, pas d'espace avant `:` `;` `!` `?`, prix écrits `€3,900`, `excl. VAT`. Les noms propres (Chapitô, clients, « Camping Les Pins Dorés ») ne se traduisent pas.
 - Le seul appel à l'action est la prise de démonstration (lien cal.com dans `hugo.toml`).
 
 ## 8. Images

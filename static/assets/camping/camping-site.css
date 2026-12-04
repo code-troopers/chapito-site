@@ -323,7 +323,7 @@
 
 /* Bandeau « Vous vous reconnaissez… » : lumière chaude et petite scène de plage (mer, sable, cocotiers, parasol). */
 .camping-page .cta-band-inner { position: relative; overflow: hidden; padding-bottom: 76px; background: linear-gradient(160deg, #fff7e8 0%, #ffe9c4 100%); }
-.camping-page .cta-band-inner > :not(.cta-horizon) { position: relative; z-index: 1; }
+.camping-page .cta-band-inner > :not(.cta-horizon, .beach-plane) { position: relative; z-index: 1; }
 .camping-page .cta-band-inner { padding-bottom: 92px; }
 .camping-page .cta-horizon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 96px; pointer-events: none; }
 .camping-page .cta-sun { fill: var(--sun); opacity: .7; }
@@ -336,3 +336,42 @@
 .camping-page .beach-parasol { fill: #e8875a; }
 /* Sur mobile, la scène est calée à droite pour garder les cocotiers dans le cadre. */
 @media (max-width: 620px) { .camping-page .cta-band-inner { padding-bottom: 84px; } .camping-page .cta-horizon { left: auto; width: 900px; height: 80px; } }
+
+/* ===== Animations « vacances » ===== */
+
+/* Bandeau plage : la mer glisse, les palmes se balancent, deux mouettes battent des ailes. */
+.camping-page .beach-waves { animation: beach-swell 9s linear infinite; }
+@keyframes beach-swell { to { transform: translateX(-240px); } }
+.camping-page .beach-leaves { animation: palm-sway 4.6s ease-in-out infinite alternate; }
+.camping-page .beach-leaves.palm-2 { animation-duration: 3.8s; animation-delay: -1.6s; }
+@keyframes palm-sway { from { transform: rotate(-4deg); } to { transform: rotate(3deg); } }
+.camping-page .gull-wings { fill: none; stroke: #6b5a48; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.camping-page .gull { transform-box: fill-box; transform-origin: center; animation: gull-glide 7s ease-in-out infinite alternate, gull-flap .9s ease-in-out infinite alternate; }
+.camping-page .gull-2 { animation-delay: -3s, -.4s; }
+@keyframes gull-glide { from { translate: -10px 2px; } to { translate: 14px -4px; } }
+@keyframes gull-flap { from { scale: 1 1; } to { scale: 1 .55; } }
+
+/* Un avion publicitaire traverse le ciel du bandeau, comme au-dessus des plages l'été. */
+.camping-page .cta-band-inner { container-type: inline-size; padding-top: 78px; }
+.camping-page .beach-plane { position: absolute; z-index: 0; top: 18px; left: 100%; display: flex; align-items: center; white-space: nowrap; pointer-events: none; animation: plane-fly 24s linear 1.5s infinite; }
+/* 100cqw = largeur du contenu du bandeau, sans ses marges intérieures : on ajoute 200 px pour que l'avion sorte entièrement à gauche. */
+@keyframes plane-fly { 0% { transform: translateX(0); } 62%, 100% { transform: translateX(calc(-100cqw - 100% - 200px)); } }
+.motion-ready .camping-page .cta-band-inner:not(.is-visible) .beach-plane { animation-play-state: paused; }
+.camping-page .plane-body { flex: none; width: 84px; height: 34px; animation: plane-bob 2.4s ease-in-out infinite alternate; }
+@keyframes plane-bob { from { translate: 0 -2px; } to { translate: 0 2px; } }
+.camping-page .plane-hull { fill: #fff; stroke: #3f4a4f; stroke-width: 1.2; stroke-linejoin: round; }
+.camping-page .plane-stripe { stroke: var(--blue); stroke-width: 2; }
+.camping-page .plane-wing { fill: var(--blue-deep); }
+.camping-page .plane-window { fill: #bfe6fb; }
+.camping-page .plane-prop { stroke: #3f4a4f; stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: plane-prop .12s linear infinite alternate; }
+@keyframes plane-prop { to { scale: 1 .2; } }
+.camping-page .plane-rope { width: 26px; height: 1px; margin-top: 2px; background: #6b5a48; }
+.camping-page .plane-banner { padding: 4px 12px; border: 1px solid #e2c48e; border-radius: 3px; background: #fffdf7; color: var(--ink); font-size: .8125rem; font-weight: 600; transform-origin: left center; animation: banner-flutter 1.6s ease-in-out infinite alternate; }
+@keyframes banner-flutter { from { transform: skewY(-1.5deg); } to { transform: skewY(1.5deg); } }
+@media (max-width: 620px) { .camping-page .cta-band-inner { padding-top: 70px; } .camping-page .beach-plane { top: 16px; } }
+
+/* Hero : le soleil suit discrètement la souris (piloté par camping.js). */
+.camping-page .orb-sand { transition: transform 1.4s cubic-bezier(.16, 1, .3, 1); }
+
+/* Réduction des animations : décor immobile, pas d'avion. */
+@media (prefers-reduced-motion: reduce) { .camping-page .beach-plane { display: none; } }

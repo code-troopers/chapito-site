@@ -146,3 +146,21 @@ if (mobileCta && heroActions && 'IntersectionObserver' in window) {
   });
   hideZones.forEach((zone) => zoneObserver.observe(zone));
 }
+
+// Soleil du hero : il suit discrètement la souris (souris uniquement, et jamais si les animations sont réduites).
+const heroSection = document.querySelector('.hero');
+const heroSun = document.querySelector('.orb-sand');
+if (heroSection && heroSun && !reducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
+  let sunFrame = 0;
+  heroSection.addEventListener('pointermove', (event) => {
+    if (sunFrame) return;
+    sunFrame = window.requestAnimationFrame(() => {
+      sunFrame = 0;
+      const box = heroSection.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      heroSun.style.transform = `translate(${(x * 40).toFixed(1)}px, ${(y * 30).toFixed(1)}px)`;
+    });
+  });
+  heroSection.addEventListener('pointerleave', () => { heroSun.style.transform = ''; });
+}

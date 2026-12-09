@@ -9,6 +9,18 @@ disableKinds = ["RSS", "taxonomy", "term", "section"]
 enableRobotsTXT = true
 disableHugoGeneratorInject = true
 
+# Copie de chaque page en <page>/index.html : GitHub Pages ne redirige pas /privacy/ vers /privacy
+# et répondait 404 (refusé par la Play Console). Le canonical reste l'URL sans slash.
+[outputFormats.htmldir]
+mediaType = "text/html"
+baseName = "index"
+isHTML = true
+noUgly = true
+permalinkable = false
+
+[outputs]
+page = ["html", "htmldir"]
+
 [security]
 # Hugo >= 0.164 refuse par défaut les pages de contenu en HTML
 allowContent = ["^text/(markdown|html)$"]
